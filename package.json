@@ -1,0 +1,13 @@
+{
+  "name": "sistema-restaurante",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "crear-usuario": "node --env-file=.env scripts/crear-usuario.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

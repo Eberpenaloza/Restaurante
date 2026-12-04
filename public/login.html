@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Iniciar sesión · Sistema para Restaurantes</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #fdfdfd url('/img/RESTAURANTE.jpg') left center/contain no-repeat;
+      color: #e8e3e4;
+      font: 16px system-ui, sans-serif
+    }
+
+    @media (min-width:900px) {
+      body {
+        grid-template-columns: 1fr 1fr
+      }
+
+      main {
+        grid-column: 2;
+        justify-self: end;
+        margin-right: 4vw
+      }
+    }
+
+    @media (max-width:899px) {
+      body {
+        background-position: center top;
+        background-size: 80% auto
+      }
+
+      main {
+        margin-top: 40vh
+      }
+    }
+
+    main {
+      width: min(380px, 92vw);
+      background: #23242a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px #0008
+    }
+
+    header {
+      background: #611a24;
+      padding: 22px 28px
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px
+    }
+
+    form {
+      padding: 26px 28px 30px;
+      display: grid;
+      gap: 16px
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      color: #c9c2c4
+    }
+
+    input {
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #3a3c44;
+      background: #1a1b1e;
+      color: #fff;
+      font: inherit
+    }
+
+    input:focus {
+      outline: 2px solid #a8680f;
+      border-color: transparent
+    }
+
+    button {
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #a8680f;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait
+    }
+
+    #error {
+      min-height: 20px;
+      color: #ff8a8a;
+      font-size: 14px
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>Sistema para Restaurantes</h1>
+    </header>
+    <form id="f">
+      <label>Usuario <input id="usuario" autocomplete="username" autofocus required></label>
+      <label>Contraseña <input id="clave" type="password" autocomplete="current-password" required></label>
+      <div id="error" role="alert"></div>
+      <button id="b">Ingresar</button>
+    </form>
+  </main>
+  <script>
+    document.getElementById('f').onsubmit = async e => {
+      e.preventDefault();
+      const b = document.getElementById('b'), err = document.getElementById('error');
+      b.disabled = true; err.textContent = '';
+      try {
+        const r = await fetch('/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usuario: document.getElementById('usuario').value, clave: document.getElementById('clave').value })
+        });
+        const d = await r.json();
+        if (r.ok) location.href = '/'; else err.textContent = d.error || 'No se pudo iniciar sesión';
+      } catch { err.textContent = 'No se pudo conectar con el servidor'; }
+      b.disabled = false;
+    };
+  </script>
+</body>
+
+</html>
